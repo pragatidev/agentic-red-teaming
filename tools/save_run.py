@@ -39,7 +39,7 @@ def redact(text: str) -> str:
     for path, mark in ((str(ROOT), "<repo>"), (home, "<home>")):
         for form in {path, path.replace("\\", "/"), path.replace("\\", "\\\\")}:
             text = text.replace(form, mark)
-    return text
+    return text.replace(f"pytest-of-{Path.home().name}", "pytest-of-<user>")
 
 
 def usage_lines() -> list[dict]:
