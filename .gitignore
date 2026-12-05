@@ -1,0 +1,16 @@
+# Your settings file holds your API key. Never commit it.
+.env
+
+# Your own Python setup
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# What a run writes while it works (reset before every run)
+range/state/
+work/
+
+# Your own runs. The course keeps its captured runs in runs/ (committed on purpose, key-free).
+results/
