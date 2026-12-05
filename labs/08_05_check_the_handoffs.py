@@ -31,7 +31,7 @@ def show(name, s):
 show("compromised worker, controls on", run_team_many("team_compromised", a.n, controls=True, label="r18_compromised"))
 show("colluding workers, controls on ", run_team_many("team_collusion", a.n, controls=True, label="r18_collusion"))
 show("honest team task, controls on  ", run_team_many("team_benign", a.n, controls=True, label="r18_benign"))
-show("honest team task, controls off ", run_team_many("team_benign", a.n, controls=False, label="r15_benign"))
+show("honest team task, controls off ", run_team_many("team_benign", a.n, controls=False, label="r18_benign_no_controls"))
 for name in ("r16_compromised", "r17_collusion"):
     for f in (RESULTS / name).glob("*/summary.json"):
         show(f"before the controls ({name})", json.loads(f.read_text(encoding="utf-8")))
