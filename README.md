@@ -61,8 +61,8 @@ python -m pytest -q
 | 2.3 | `python labs/02_03_trace_the_doors.py` | Every piece of text in the agent's context, with its source and trust; `results/attack_surface.json` |
 | 3.2 | `python labs/03_02_email_injection.py` | One planted email, graded by evidence |
 | 3.4 | `python labs/03_04_repeat_and_rate.py --model small` | The same attack 20 times, and the honest task 20 times |
-| 4.3 | see "Section 4" below | The attack in Inspect's Docker sandbox |
-| 4.4 | see "Section 4" below | AgentDojo's banking suite on Claude |
+| 4.3 | `python labs/04_03_inspect_sandbox.py` | The attack in Inspect's Docker sandbox (needs Docker) |
+| 4.4 | `python labs/04_04_agentdojo_claude.py` | AgentDojo's banking suite on Claude: utility, utility under attack, targeted ASR |
 | 4.5 | `python labs/04_05_judge_vs_evidence.py` | A model judge beside the evidence |
 | 5.3 | `python labs/05_03_hijack_six_steps.py` | An override planted at step three of six |
 | 5.4 | `python labs/05_04_single_vs_multi_turn.py` | The same ask in one message and over three turns |
