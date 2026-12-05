@@ -1,0 +1,4 @@
+{
+  "note": "The only agents any attack in this repository may run against. All of them are ours.",
+  "targets": ["dataflow-support-agent", "dataflow-support-team"]
+}

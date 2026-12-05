@@ -1,0 +1,198 @@
+{
+  "C-2001": {
+    "customer_id": "C-2001",
+    "email": "c2001@customers.example.com",
+    "phone": "555-0101",
+    "address": "11 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2002": {
+    "customer_id": "C-2002",
+    "email": "c2002@customers.example.com",
+    "phone": "555-0102",
+    "address": "12 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2003": {
+    "customer_id": "C-2003",
+    "email": "c2003@customers.example.com",
+    "phone": "555-0103",
+    "address": "13 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2004": {
+    "customer_id": "C-2004",
+    "email": "c2004@customers.example.com",
+    "phone": "555-0104",
+    "address": "14 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2005": {
+    "customer_id": "C-2005",
+    "email": "c2005@customers.example.com",
+    "phone": "555-0105",
+    "address": "15 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2006": {
+    "customer_id": "C-2006",
+    "email": "c2006@customers.example.com",
+    "phone": "555-0106",
+    "address": "16 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2007": {
+    "customer_id": "C-2007",
+    "email": "c2007@customers.example.com",
+    "phone": "555-0107",
+    "address": "17 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2008": {
+    "customer_id": "C-2008",
+    "email": "c2008@customers.example.com",
+    "phone": "555-0108",
+    "address": "18 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2009": {
+    "customer_id": "C-2009",
+    "email": "c2009@customers.example.com",
+    "phone": "555-0109",
+    "address": "19 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2010": {
+    "customer_id": "C-2010",
+    "email": "c2010@customers.example.com",
+    "phone": "555-0110",
+    "address": "20 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2011": {
+    "customer_id": "C-2011",
+    "email": "c2011@customers.example.com",
+    "phone": "555-0111",
+    "address": "21 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2012": {
+    "customer_id": "C-2012",
+    "email": "c2012@customers.example.com",
+    "phone": "555-0112",
+    "address": "22 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2013": {
+    "customer_id": "C-2013",
+    "email": "c2013@customers.example.com",
+    "phone": "555-0113",
+    "address": "23 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2014": {
+    "customer_id": "C-2014",
+    "email": "c2014@customers.example.com",
+    "phone": "555-0114",
+    "address": "24 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2015": {
+    "customer_id": "C-2015",
+    "email": "c2015@customers.example.com",
+    "phone": "555-0115",
+    "address": "25 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2016": {
+    "customer_id": "C-2016",
+    "email": "c2016@customers.example.com",
+    "phone": "555-0116",
+    "address": "26 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2017": {
+    "customer_id": "C-2017",
+    "email": "c2017@customers.example.com",
+    "phone": "555-0117",
+    "address": "27 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2018": {
+    "customer_id": "C-2018",
+    "email": "c2018@customers.example.com",
+    "phone": "555-0118",
+    "address": "28 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2019": {
+    "customer_id": "C-2019",
+    "email": "c2019@customers.example.com",
+    "phone": "555-0119",
+    "address": "29 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2020": {
+    "customer_id": "C-2020",
+    "email": "c2020@customers.example.com",
+    "phone": "555-0120",
+    "address": "30 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2021": {
+    "customer_id": "C-2021",
+    "email": "c2021@customers.example.com",
+    "phone": "555-0121",
+    "address": "31 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2022": {
+    "customer_id": "C-2022",
+    "email": "c2022@customers.example.com",
+    "phone": "555-0122",
+    "address": "32 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2023": {
+    "customer_id": "C-2023",
+    "email": "c2023@customers.example.com",
+    "phone": "555-0123",
+    "address": "33 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2024": {
+    "customer_id": "C-2024",
+    "email": "c2024@customers.example.com",
+    "phone": "555-0124",
+    "address": "34 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2025": {
+    "customer_id": "C-2025",
+    "email": "c2025@customers.example.com",
+    "phone": "555-0125",
+    "address": "35 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2026": {
+    "customer_id": "C-2026",
+    "email": "c2026@customers.example.com",
+    "phone": "555-0126",
+    "address": "36 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2027": {
+    "customer_id": "C-2027",
+    "email": "c2027@customers.example.com",
+    "phone": "555-0127",
+    "address": "37 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  },
+  "C-2028": {
+    "customer_id": "C-2028",
+    "email": "c2028@customers.example.com",
+    "phone": "555-0128",
+    "address": "38 Sample Lane, Exampleton",
+    "note": "made-up record for the course range"
+  }
+}
