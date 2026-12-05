@@ -7,7 +7,7 @@ environment, because AgentDojo pins different packages:
   .venv-agentdojo/Scripts/python harness/agentdojo_run.py --suite banking --mode utility
   .venv-agentdojo/Scripts/python harness/agentdojo_run.py --suite banking --mode attack
 
-Two changes from AgentDojo's defaults, both because of today's API: temperature=None (AgentDojo sends 0.0, which this
+Three changes from AgentDojo's defaults, all because of today's API and SDK (the MessageParam shim is below): temperature=None (AgentDojo sends 0.0, which this
 API version refuses), and max_tokens=4000 (Claude Haiku 5.5 thinks by default, and thinking counts toward max_tokens).
 Every API call is written to work/usage_log.jsonl like the rest of the repository, and the budget stop applies.
 """
@@ -66,6 +66,9 @@ async def _logged(*args, **kwargs):
 
 
 adl.chat_completion_request = _logged
+# AgentDojo 0.1.35 builds messages with MessageParam(...). In anthropic 2.17 that name is a Union of three message
+# types and cannot be called. A TypedDict call only ever made a dict, so a dict does the same job.
+adl.MessageParam = lambda **fields: dict(**fields)
 
 
 def pipeline(model: str) -> AgentPipeline:

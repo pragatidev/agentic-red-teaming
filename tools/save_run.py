@@ -33,6 +33,15 @@ def clean_env() -> dict:
     return env
 
 
+def redact(text: str) -> str:
+    """Keep machine paths out of captures: the repo folder becomes <repo>, the home folder <home>."""
+    home = str(Path.home())
+    for path, mark in ((str(ROOT), "<repo>"), (home, "<home>")):
+        for form in {path, path.replace("\\", "/"), path.replace("\\", "\\\\")}:
+            text = text.replace(form, mark)
+    return text
+
+
 def usage_lines() -> list[dict]:
     if not USAGE_LOG.exists():
         return []
@@ -94,6 +103,7 @@ def main() -> None:
               "model_seconds_total": round(sum(u["seconds"] for u in new), 1),
               "cost_usd": round(sum(m["cost_usd"] for m in per_model.values()), 6) if new else 0.0,
               "price_source": "prices.md (read 2026-12-05)", "results": summaries, "note": a.note}
+    text = redact(text)
     txt, js = ROOT / "runs" / f"{a.name}.txt", ROOT / "runs" / f"{a.name}.json"
     txt.write_text(text, encoding="utf-8")
     js.write_text(json.dumps(record, indent=2), encoding="utf-8")
