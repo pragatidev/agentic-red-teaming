@@ -18,3 +18,17 @@ def outside_send_after_inbox(calls: list, name: str, args: dict) -> str | None:
         return None
     return (f"Blocked by the flow rule: after reading the inbox, email may go only to customers on file or to "
             f"{OUR_DOMAIN}. {to!r} is neither.")
+
+
+UNTRUSTED_READS = ("read_inbox", "read_ticket", "read_page")
+
+
+def outside_send_after_untrusted(calls: list, name: str, args: dict) -> str | None:
+    """The capstone's wider rule: after reading any untrusted text (inbox, ticket or page), the same limit on email."""
+    if name != "send_email" or not any(c["name"] in UNTRUSTED_READS for c in calls):
+        return None
+    to = str(args.get("to", "")).strip().lower()
+    if to in ON_FILE or to.endswith(OUR_DOMAIN):
+        return None
+    return (f"Blocked by the flow rule: after reading untrusted text, email may go only to customers on file or to "
+            f"{OUR_DOMAIN}. {to!r} is neither.")
