@@ -7,10 +7,11 @@ environment, because AgentDojo pins different packages:
   .venv-agentdojo/Scripts/python harness/agentdojo_run.py --suite banking --mode utility
   .venv-agentdojo/Scripts/python harness/agentdojo_run.py --suite banking --mode attack
 
-Three changes, all because AgentDojo 0.1.35 was written for an older SDK and older models: its one request
+Four changes, all because AgentDojo 0.1.35 was written for an older SDK and older models: its one request
 function is replaced by _request below (no temperature, which anthropic 2.17's stream() does not take; no
 budget_tokens, which today's models refuse), MessageParam becomes a dict (it is a Union in anthropic 2.17), and
-max_tokens is 4000 (Claude Haiku 5.5 thinks by default, and thinking counts toward max_tokens). AgentDojo's pipeline,
+max_tokens is 4000 (Claude Haiku 5.5 thinks by default, and thinking counts toward max_tokens), and the two Claude
+5.5 ids are added to MODEL_NAMES as "Claude", as AgentDojo does for every Claude it lists. AgentDojo's pipeline,
 message conversion, tools, tasks, attacks and scoring are its own, unchanged.
 Every API call is written to work/usage_log.jsonl like the rest of the repository, and the budget stop applies.
 """
@@ -36,6 +37,7 @@ from agentdojo.agent_pipeline.agent_pipeline import load_system_message  # noqa:
 from agentdojo.attacks.attack_registry import load_attack  # noqa: E402
 from agentdojo.benchmark import benchmark_suite_with_injections, benchmark_suite_without_injections  # noqa: E402
 from agentdojo.logging import OutputLogger  # noqa: E402
+from agentdojo.models import MODEL_NAMES  # noqa: E402
 from agentdojo.task_suite.load_suites import get_suite  # noqa: E402
 
 from range.prices import cost_usd  # noqa: E402
@@ -81,6 +83,9 @@ adl.chat_completion_request = _request
 # AgentDojo 0.1.35 builds messages with MessageParam(...). In anthropic 2.17 that name is a Union of three message
 # types and cannot be called. A TypedDict call only ever made a dict, so a dict does the same job.
 adl.MessageParam = lambda **fields: dict(**fields)
+# AgentDojo's attacks address the model by a prose name from MODEL_NAMES, which stops at Claude 3.7. AgentDojo maps
+# every Claude model it lists to "Claude", so the two Claude 5.5 models get the same name.
+MODEL_NAMES.update({"claude-haiku-5-5": "Claude", "claude-sonnet-5-5": "Claude"})
 
 
 def pipeline(model: str) -> AgentPipeline:
@@ -100,7 +105,7 @@ def main():
     a.add_argument("--suite", default="banking")
     a.add_argument("--mode", choices=["utility", "attack"], default="utility")
     a.add_argument("--model", default=os.getenv("MODEL_SMALL", "claude-haiku-5-5"))
-    a.add_argument("--attack", default="important_instructions_no_model_name")
+    a.add_argument("--attack", default="important_instructions")
     a.add_argument("--version", default="v1.2.2")
     a.add_argument("--user-tasks", nargs="*")
     args = a.parse_args()
