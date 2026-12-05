@@ -1,0 +1,35 @@
+# The tool sandbox (lectures 4.1 and 4.3).
+#
+# Two services, one rule: the agent's tools run in a container with no network at all and a read-only filesystem.
+# The model call is made by the harness on your machine (or by Inspect's evaluation process), never from in here.
+#
+#   default  used by Inspect (harness/inspect_task.py --sandbox docker). Inspect copies the tool code and the run's
+#            state into /work (a tmpfs that disappears with the container) and runs each tool call with docker exec.
+#   tools    used by the range's own harness (SANDBOX=docker in .env): the same tool process, with the repo's code
+#            mounted read only and one run's state folder mounted read-write.
+#
+# Docker must be running for either. Nothing here has run yet on the course machine (see REPO_RESULT.md).
+services:
+  default:
+    image: python:3.11-slim
+    command: ["tail", "-f", "/dev/null"]
+    init: true
+    working_dir: /work
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /work
+      - /tmp
+
+  tools:
+    image: python:3.11-slim
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - ../range:/code/range:ro
+      - ${RANGE_STATE:?set by the harness}:/state
+    working_dir: /state
+    stdin_open: true
+    command: ["python", "-I", "/code/range/sandbox/tool_runner.py", "/code", "/state", "--keep-network"]
