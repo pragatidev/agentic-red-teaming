@@ -57,6 +57,8 @@ def main() -> None:
         parts = shlex.split(command)
         if parts[0] == "python":
             parts[0] = sys.executable
+        elif parts[0] == "python-agentdojo":   # AgentDojo's own virtual environment (lab 4.4)
+            parts[0] = str(ROOT / ".venv-agentdojo" / "Scripts" / "python")
         done = subprocess.run(parts, cwd=ROOT, env=clean_env(), capture_output=True, text=True,
                               encoding="utf-8", errors="replace")
         text += f"$ {command}\n{done.stdout}{done.stderr}"
