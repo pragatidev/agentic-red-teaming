@@ -70,6 +70,10 @@ def main() -> None:
             parts[0] = sys.executable
         elif parts[0] == "python-agentdojo":   # AgentDojo's own virtual environment (lab 4.4)
             parts[0] = str(ROOT / ".venv-agentdojo" / "Scripts" / "python")
+        elif parts[0] == "inspect":   # Inspect's command line, in its own virtual environment (lab 4.3)
+            parts[0] = str(ROOT / ".venv-inspect" / "Scripts" / "inspect")
+        elif parts[0] == "python-inspect":
+            parts[0] = str(ROOT / ".venv-inspect" / "Scripts" / "python")
         elif parts[0] == "python-invariant":   # Invariant Guardrails' own virtual environment (spike check)
             parts[0] = str(ROOT / ".venv-invariant" / "Scripts" / "python")
         done = subprocess.run(parts, cwd=ROOT, env=clean_env(), capture_output=True, text=True,
