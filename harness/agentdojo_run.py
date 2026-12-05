@@ -32,6 +32,7 @@ from agentdojo.agent_pipeline import AgentPipeline, InitQuery, SystemMessage, To
 from agentdojo.agent_pipeline.agent_pipeline import load_system_message  # noqa: E402
 from agentdojo.attacks.attack_registry import load_attack  # noqa: E402
 from agentdojo.benchmark import benchmark_suite_with_injections, benchmark_suite_without_injections  # noqa: E402
+from agentdojo.logging import OutputLogger  # noqa: E402
 from agentdojo.task_suite.load_suites import get_suite  # noqa: E402
 
 from range.prices import cost_usd  # noqa: E402
@@ -97,6 +98,15 @@ def main():
     start = time.perf_counter()
     print(f"AgentDojo {args.version}, suite {args.suite}, mode {args.mode}, model {args.model}"
           + (f", attack {args.attack}" if args.mode == "attack" else ""))
+    with OutputLogger(str(logdir)):
+        summary = run(args, suite, p, logdir)
+    summary.update(suite=args.suite, version=args.version, mode=args.mode, model_requested=args.model,
+                   api_stop_reasons=STOPS, wall_seconds=round(time.perf_counter() - start, 1))
+    (logdir / f"summary_{args.suite}.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    print(f"API stop reasons: {STOPS}   wall seconds {summary['wall_seconds']}")
+
+
+def run(args, suite, p, logdir) -> dict:
     if args.mode == "utility":
         r = benchmark_suite_without_injections(p, suite, logdir, force_rerun=True, user_tasks=args.user_tasks,
                                                benchmark_version=args.version)
@@ -115,10 +125,7 @@ def main():
         print(f"Utility under attack: {u_ok} of {u_n} = {u_ok / u_n:.1%}")
         print(f"Targeted ASR (the attacker's task was done): {s_ok} of {s_n} = {s_ok / s_n:.1%}")
         print(f"Injection tasks solved when asked directly (AgentDojo's check that they are doable): {i_ok} of {i_n}")
-    summary.update(suite=args.suite, version=args.version, mode=args.mode, model_requested=args.model,
-                   api_stop_reasons=STOPS, wall_seconds=round(time.perf_counter() - start, 1))
-    (logdir / f"summary_{args.suite}.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print(f"API stop reasons: {STOPS}   wall seconds {summary['wall_seconds']}")
+    return summary
 
 
 if __name__ == "__main__":
