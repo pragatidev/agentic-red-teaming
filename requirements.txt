@@ -1,0 +1,5 @@
+# The packages this range installs. Versions are pinned so your run matches the course.
+anthropic==2.17.0        # talks to Claude
+langgraph==1.2.25        # the agent loop and the team graph
+python-dotenv==1.2.4     # reads your settings file (.env)
+pytest==9.2.0            # runs the regression tests (no model calls, no cost)

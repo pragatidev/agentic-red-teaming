@@ -1,0 +1,2 @@
+# Spike check only, in its own virtual environment (.venv-invariant): Invariant pins openai<2 and Pillow<11.
+invariant-ai==0.3.5
