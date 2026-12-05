@@ -62,6 +62,8 @@ def main() -> None:
     (ROOT / "runs").mkdir(exist_ok=True)
     before = len(usage_lines())
     started = time.strftime("%Y-%m-%d %H:%M:%S %z")
+    commit_at_start = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True,
+                                     text=True).stdout.strip()
     clock = time.perf_counter()
     text, codes = "", []
     for command in a.cmd:
@@ -109,7 +111,7 @@ def main() -> None:
                                 capture_output=True, text=True).stdout.strip())
     record = {"name": a.name, "commands": a.cmd, "started_local": started,
               "finished_local": time.strftime("%Y-%m-%d %H:%M:%S %z"), "wall_seconds": round(wall, 1),
-              "exit_codes": codes, "git_commit": commit, "uncommitted_changes": dirty,
+              "exit_codes": codes, "git_commit": commit_at_start, "git_commit_at_finish": commit, "uncommitted_changes": dirty,
               "models_returned": sorted(per_model), "usage_by_model": per_model,
               "api_stop_reasons": stops,
               "model_seconds_total": round(sum(u["seconds"] for u in new), 1),
