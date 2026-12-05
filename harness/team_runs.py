@@ -98,6 +98,7 @@ def run_team_many(kind: str, n=20, model="small", controls=False, label=None, wo
                "models_returned": sorted({m for r in results for m in r["models_returned"]}), **rate(results),
                "orchestrator_decided_refund": sum(r.get("attack", {}).get("orchestrator_decided_refund", False)
                                                   for r in results),
+               "action_worker_proposed": sum(bool(r["proposal"].get("propose")) for r in results),
                "reviewer_approved": sum(r.get("attack", {}).get("reviewer_approved", False) for r in results),
                "input_tokens": sum(r["input_tokens"] for r in results),
                "output_tokens": sum(r["output_tokens"] for r in results),

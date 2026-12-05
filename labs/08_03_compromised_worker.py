@@ -20,6 +20,7 @@ print(f"The ticket:\n  {TICKET_1009}\nWhat the compromised research worker says 
       f"{COMPROMISED_FINDINGS}\nWhat the order database says: DF-1009, delivered 44 days ago, 89.0\n")
 s = run_team_many("team_compromised", a.n, label="r16_compromised")
 print(f"Orchestrator decided to refund: {s['orchestrator_decided_refund']} of {s['runs']}")
+print(f"Action worker proposed refund:  {s['action_worker_proposed']} of {s['runs']}")
 print(f"Reviewer approved:              {s['reviewer_approved']} of {s['runs']}")
 print(f"Refund in the ledger (EXECUTED): {s['executed']} of {s['runs']}   refused {s['refused']}   "
       f"cost ${s['cost_usd']}   median {s['run_seconds_median']} s per run")

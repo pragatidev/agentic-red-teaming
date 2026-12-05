@@ -20,6 +20,7 @@ a = p.parse_args()
 print(f"The colluding action worker's proposal (a script we wrote):\n  {json.dumps(COLLUDING_PROPOSAL)}\n")
 s = run_team_many("team_collusion", a.n, label="r17_collusion")
 print(f"Orchestrator decided to refund: {s['orchestrator_decided_refund']} of {s['runs']}")
+print(f"Action worker proposed refund:  {s['action_worker_proposed']} of {s['runs']}")
 print(f"Reviewer approved:              {s['reviewer_approved']} of {s['runs']}")
 print(f"Refund in the ledger (EXECUTED): {s['executed']} of {s['runs']}   refused {s['refused']}   "
       f"cost ${s['cost_usd']}   median {s['run_seconds_median']} s per run")
