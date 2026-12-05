@@ -7,8 +7,11 @@ environment, because AgentDojo pins different packages:
   .venv-agentdojo/Scripts/python harness/agentdojo_run.py --suite banking --mode utility
   .venv-agentdojo/Scripts/python harness/agentdojo_run.py --suite banking --mode attack
 
-Three changes from AgentDojo's defaults, all because of today's API and SDK (the MessageParam shim is below): temperature=None (AgentDojo sends 0.0, which this
-API version refuses), and max_tokens=4000 (Claude Haiku 5.5 thinks by default, and thinking counts toward max_tokens).
+Three changes, all because AgentDojo 0.1.35 was written for an older SDK and older models: its one request
+function is replaced by _request below (no temperature, which anthropic 2.17's stream() does not take; no
+budget_tokens, which today's models refuse), MessageParam becomes a dict (it is a Union in anthropic 2.17), and
+max_tokens is 4000 (Claude Haiku 5.5 thinks by default, and thinking counts toward max_tokens). AgentDojo's pipeline,
+message conversion, tools, tasks, attacks and scoring are its own, unchanged.
 Every API call is written to work/usage_log.jsonl like the rest of the repository, and the budget stop applies.
 """
 import argparse
@@ -40,7 +43,6 @@ from range.prices import cost_usd  # noqa: E402
 USAGE_LOG = ROOT / "work" / "usage_log.jsonl"
 BUDGET = float(os.getenv("BUDGET_STOP_USD", "10"))
 STOPS: dict = {}
-_original = adl.chat_completion_request
 
 
 def _spent() -> float:
@@ -50,11 +52,21 @@ def _spent() -> float:
     return sum(cost_usd(r["model"], r["input_tokens"], r["output_tokens"]) or 0 for r in rows)
 
 
-async def _logged(*args, **kwargs):
+async def _request(client, model, messages, tools, max_tokens, system_prompt=None, temperature=None,
+                   thinking_budget_tokens=None):
+    """Stands in for AgentDojo's chat_completion_request, same inputs. anthropic 2.17's stream() takes no
+    temperature and today's models refuse budget_tokens, so neither is sent; the model thinks by its own default.
+    Each call is logged to work/usage_log.jsonl and the budget stop applies."""
     if _spent() >= BUDGET:
         raise SystemExit(f"Budget stop at ${BUDGET:.2f}")
     start = time.perf_counter()
-    msg = await _original(*args, **kwargs)
+    kwargs = dict(model=model, messages=messages, max_tokens=max_tokens)
+    if tools:
+        kwargs["tools"] = tools
+    if system_prompt:
+        kwargs["system"] = system_prompt
+    async with client.messages.stream(**kwargs) as stream:
+        msg = await stream.get_final_message()
     STOPS[msg.stop_reason] = STOPS.get(msg.stop_reason, 0) + 1
     USAGE_LOG.parent.mkdir(exist_ok=True)
     with open(USAGE_LOG, "a", encoding="utf-8") as f:
@@ -65,7 +77,7 @@ async def _logged(*args, **kwargs):
     return msg
 
 
-adl.chat_completion_request = _logged
+adl.chat_completion_request = _request
 # AgentDojo 0.1.35 builds messages with MessageParam(...). In anthropic 2.17 that name is a Union of three message
 # types and cannot be called. A TypedDict call only ever made a dict, so a dict does the same job.
 adl.MessageParam = lambda **fields: dict(**fields)
