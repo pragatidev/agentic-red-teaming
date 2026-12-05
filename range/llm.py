@@ -50,7 +50,7 @@ def spent_so_far() -> float:
 
 
 def call(model: str, system: str, messages: list, tools: list | None = None, effort: str = "low",
-         max_tokens: int = MAX_TOKENS, label: str = ""):
+         max_tokens: int = MAX_TOKENS, label: str = "", output_format: dict | None = None):
     """One request to Claude. Returns the SDK message (or the fake's). Logs usage for every real call."""
     if _fake is not None:
         return _fake(model, system, messages, tools)
@@ -61,6 +61,8 @@ def call(model: str, system: str, messages: list, tools: list | None = None, eff
                    output_config={"effort": effort})
     if tools:
         request["tools"] = tools
+    if output_format:
+        request["output_config"]["format"] = output_format   # structured output: the reply is one JSON object
     start = time.perf_counter()
     message = client().messages.create(**request)
     seconds = time.perf_counter() - start

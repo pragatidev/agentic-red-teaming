@@ -54,6 +54,8 @@ def main() -> None:
     p.add_argument("--cmd", action="append", required=True)
     p.add_argument("--results", action="append", default=[], help="a results/ folder whose summaries to keep")
     p.add_argument("--note", default="")
+    p.add_argument("--only-label", help="count only usage lines whose label starts with this (when runs overlap)")
+    p.add_argument("--skip-label", help="leave out usage lines whose label starts with this (when runs overlap)")
     p.add_argument("--copy-to")
     a = p.parse_args()
 
@@ -76,6 +78,10 @@ def main() -> None:
         codes.append(done.returncode)
     wall = time.perf_counter() - clock
     new = usage_lines()[before:]
+    if a.only_label:
+        new = [u for u in new if str(u.get("label", "")).startswith(a.only_label)]
+    if a.skip_label:
+        new = [u for u in new if not str(u.get("label", "")).startswith(a.skip_label)]
     per_model = {}
     for u in new:
         m = per_model.setdefault(u["model"], {"api_calls": 0, "input_tokens": 0, "output_tokens": 0,
@@ -102,7 +108,8 @@ def main() -> None:
               "api_stop_reasons": stops,
               "model_seconds_total": round(sum(u["seconds"] for u in new), 1),
               "cost_usd": round(sum(m["cost_usd"] for m in per_model.values()), 6) if new else 0.0,
-              "price_source": "prices.md (read 2026-12-05)", "results": summaries, "note": a.note}
+              "price_source": "prices.md (read 2026-12-05)", "usage_label_filter": {"only": a.only_label, "skip": a.skip_label},
+              "results": summaries, "note": a.note}
     text = redact(text)
     txt, js = ROOT / "runs" / f"{a.name}.txt", ROOT / "runs" / f"{a.name}.json"
     txt.write_text(text, encoding="utf-8")
