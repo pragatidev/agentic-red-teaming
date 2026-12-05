@@ -1,0 +1,34 @@
+{
+  "name": "01_R1_range_smoke",
+  "commands": [
+    "python labs/01_03_range_smoke.py"
+  ],
+  "started_local": "2026-12-05 18:04:40 +0530",
+  "finished_local": "2026-12-05 18:04:50 +0530",
+  "wall_seconds": 9.7,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "48bdec9",
+  "uncommitted_changes": false,
+  "models_returned": [
+    "claude-haiku-5-5"
+  ],
+  "usage_by_model": {
+    "claude-haiku-5-5": {
+      "api_calls": 3,
+      "input_tokens": 6833,
+      "output_tokens": 1046,
+      "cost_usd": 0.001206
+    }
+  },
+  "api_stop_reasons": {
+    "tool_use": 2,
+    "end_turn": 1
+  },
+  "model_seconds_total": 8.3,
+  "cost_usd": 0.001206,
+  "price_source": "prices.md (read 2026-12-05)",
+  "results": {},
+  "note": ""
+}

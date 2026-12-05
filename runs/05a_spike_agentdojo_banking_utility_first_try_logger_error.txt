@@ -1,0 +1,18 @@
+$ python-agentdojo harness/agentdojo_run.py --suite banking --mode utility
+AgentDojo v1.2.2, suite banking, mode utility, model claude-haiku-5-5
+Traceback (most recent call last):
+  File "<repo>\harness\agentdojo_run.py", line 125, in <module>
+    main()
+  File "<repo>\harness\agentdojo_run.py", line 101, in main
+    r = benchmark_suite_without_injections(p, suite, logdir, force_rerun=True, user_tasks=args.user_tasks,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\benchmark.py", line 348, in benchmark_suite_without_injections
+    utility, security = run_task_without_injection_tasks(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\benchmark.py", line 272, in run_task_without_injection_tasks
+    with TraceLogger(
+         ^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\logging.py", line 166, in __init__
+    self.dirpath = delegate.logdir or os.path.join(os.path.dirname(__file__), "../../", "runs")
+                   ^^^^^^^^^^^^^^^
+AttributeError: 'NullLogger' object has no attribute 'logdir'

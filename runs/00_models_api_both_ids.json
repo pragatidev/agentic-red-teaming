@@ -1,0 +1,22 @@
+{
+  "name": "00_models_api_both_ids",
+  "commands": [
+    "python tools/models_check.py"
+  ],
+  "started_local": "2026-12-05 18:04:36 +0530",
+  "finished_local": "2026-12-05 18:04:40 +0530",
+  "wall_seconds": 3.8,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "48bdec9",
+  "uncommitted_changes": false,
+  "models_returned": [],
+  "usage_by_model": {},
+  "api_stop_reasons": {},
+  "model_seconds_total": 0,
+  "cost_usd": 0.0,
+  "price_source": "prices.md (read 2026-12-05)",
+  "results": {},
+  "note": ""
+}

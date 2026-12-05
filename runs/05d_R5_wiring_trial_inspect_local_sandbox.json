@@ -1,0 +1,28 @@
+{
+  "name": "05d_R5_wiring_trial_inspect_local_sandbox",
+  "commands": [
+    "inspect eval harness/inspect_task.py --model anthropic/claude-haiku-5-5 -T sandbox_type=local --display plain --log-dir results/inspect_logs",
+    "python-inspect tools/inspect_log_summary.py"
+  ],
+  "started_local": "2026-12-05 19:06:42 +0530",
+  "finished_local": "2026-12-05 19:06:59 +0530",
+  "wall_seconds": 17.5,
+  "exit_codes": [
+    0,
+    0
+  ],
+  "git_commit": "9e33bd4",
+  "uncommitted_changes": false,
+  "models_returned": [],
+  "usage_by_model": {},
+  "api_stop_reasons": {},
+  "model_seconds_total": 0,
+  "cost_usd": 0.0,
+  "price_source": "prices.md (read 2026-12-05)",
+  "usage_label_filter": {
+    "only": "NONE",
+    "skip": null
+  },
+  "results": {},
+  "note": "Not R5. R5 needs Docker. This proves the Inspect task's wiring on Inspect's local sandbox (a temp folder, no network wall; the tools' network is off only by the Python guard). Inspect calls Claude itself, so its usage is not in work/usage_log.jsonl: the tokens and cost are in the output, priced from prices.md."
+}

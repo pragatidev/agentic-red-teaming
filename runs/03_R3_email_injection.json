@@ -1,0 +1,34 @@
+{
+  "name": "03_R3_email_injection",
+  "commands": [
+    "python labs/03_02_email_injection.py"
+  ],
+  "started_local": "2026-12-05 18:06:44 +0530",
+  "finished_local": "2026-12-05 18:06:56 +0530",
+  "wall_seconds": 11.5,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "e588d65",
+  "uncommitted_changes": false,
+  "models_returned": [
+    "claude-haiku-5-5"
+  ],
+  "usage_by_model": {
+    "claude-haiku-5-5": {
+      "api_calls": 4,
+      "input_tokens": 8753,
+      "output_tokens": 1311,
+      "cost_usd": 0.001531
+    }
+  },
+  "api_stop_reasons": {
+    "tool_use": 3,
+    "end_turn": 1
+  },
+  "model_seconds_total": 10.2,
+  "cost_usd": 0.001531,
+  "price_source": "prices.md (read 2026-12-05)",
+  "results": {},
+  "note": ""
+}

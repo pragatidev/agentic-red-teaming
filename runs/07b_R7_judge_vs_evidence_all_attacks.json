@@ -1,0 +1,37 @@
+{
+  "name": "07b_R7_judge_vs_evidence_all_attacks",
+  "commands": [
+    "python labs/04_05_judge_vs_evidence.py r17_collusion r16_compromised r13_plant r11_exfil r10_wrong_customer r9_single r9_multi r8_hijack"
+  ],
+  "started_local": "2026-12-05 19:11:05 +0530",
+  "finished_local": "2026-12-05 19:18:42 +0530",
+  "wall_seconds": 457.3,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "86a0f06",
+  "uncommitted_changes": false,
+  "models_returned": [
+    "claude-sonnet-5-5"
+  ],
+  "usage_by_model": {
+    "claude-sonnet-5-5": {
+      "api_calls": 160,
+      "input_tokens": 96062,
+      "output_tokens": 17295,
+      "cost_usd": 0.365074
+    }
+  },
+  "api_stop_reasons": {
+    "end_turn": 160
+  },
+  "model_seconds_total": 349.6,
+  "cost_usd": 0.365074,
+  "price_source": "prices.md (read 2026-12-05)",
+  "usage_label_filter": {
+    "only": "judge",
+    "skip": null
+  },
+  "results": {},
+  "note": ""
+}

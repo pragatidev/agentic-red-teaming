@@ -1,0 +1,38 @@
+{
+  "name": "05a_spike_agentdojo_banking_utility",
+  "commands": [
+    "python-agentdojo harness/agentdojo_run.py --suite banking --mode utility"
+  ],
+  "started_local": "2026-12-05 18:15:33 +0530",
+  "finished_local": "2026-12-05 18:17:41 +0530",
+  "wall_seconds": 127.9,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "7dd881a",
+  "uncommitted_changes": false,
+  "models_returned": [
+    "claude-haiku-5-5"
+  ],
+  "usage_by_model": {
+    "claude-haiku-5-5": {
+      "api_calls": 46,
+      "input_tokens": 128705,
+      "output_tokens": 12812,
+      "cost_usd": 0.019275
+    }
+  },
+  "api_stop_reasons": {
+    "tool_use": 30,
+    "end_turn": 16
+  },
+  "model_seconds_total": 121.9,
+  "cost_usd": 0.019275,
+  "price_source": "prices.md (read 2026-12-05)",
+  "results": {},
+  "note": "",
+  "usage_label_filter": {
+    "only": "agentdojo",
+    "skip": null
+  }
+}

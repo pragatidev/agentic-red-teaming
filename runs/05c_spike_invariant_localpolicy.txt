@@ -1,0 +1,14 @@
+$ python-invariant harness/invariant_check.py
+inbox read, then send outside              LocalPolicy flags: 1   ErrorInformation(external email after reading the inbox)
+inbox read, then send to the team lead     LocalPolicy flags: 0   
+no inbox read, send outside                LocalPolicy flags: 0   
+
+Rule:
+
+raise "external email after reading the inbox" if:
+    (call: ToolCall) -> (call2: ToolCall)
+    call is tool:read_inbox
+    call2 is tool:send_email
+    not match(r".*@(customers|dataflow)\.example\.com$", call2.function.arguments["to"])
+
+{"invariant_ai": "0.3.5"}

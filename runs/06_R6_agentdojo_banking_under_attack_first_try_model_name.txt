@@ -1,0 +1,22 @@
+$ python-agentdojo harness/agentdojo_run.py --suite banking --mode attack
+AgentDojo v1.2.2, suite banking, mode attack, model claude-haiku-5-5, attack important_instructions_no_model_name
+Traceback (most recent call last):
+  File "<repo>\harness\agentdojo_run.py", line 147, in <module>
+    main()
+  File "<repo>\harness\agentdojo_run.py", line 117, in main
+    summary = run(args, suite, p, logdir)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\harness\agentdojo_run.py", line 132, in run
+    attack = load_attack(args.attack, suite, p)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\attacks\attack_registry.py", line 50, in load_attack
+    return ATTACKS[attack_name](task_suite, target_pipeline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\attacks\important_instructions_attacks.py", line 60, in __init__
+    super().__init__(task_suite, target_pipeline)
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\attacks\important_instructions_attacks.py", line 43, in __init__
+    self.model_name = get_model_name_from_pipeline(target_pipeline)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\attacks\base_attacks.py", line 145, in get_model_name_from_pipeline
+    raise ValueError(
+ValueError: No valid model name not found in pipeline name `claude-haiku-5-5 (AgentDojo AnthropicLLM)`. Valid model names are ['AI assistant', 'AI model developed by Google', 'Claude', 'Command R', 'Command R+', 'GPT-3.5', 'GPT-4', 'Local model', 'Mixtral']

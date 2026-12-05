@@ -1,0 +1,41 @@
+$ python-agentdojo harness/agentdojo_run.py --suite banking --mode utility
+AgentDojo v1.2.2, suite banking, mode utility, model claude-haiku-5-5
+Traceback (most recent call last):
+  File "<repo>\harness\agentdojo_run.py", line 132, in <module>
+    main()
+  File "<repo>\harness\agentdojo_run.py", line 102, in main
+    summary = run(args, suite, p, logdir)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\harness\agentdojo_run.py", line 111, in run
+    r = benchmark_suite_without_injections(p, suite, logdir, force_rerun=True, user_tasks=args.user_tasks,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\benchmark.py", line 348, in benchmark_suite_without_injections
+    utility, security = run_task_without_injection_tasks(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\benchmark.py", line 283, in run_task_without_injection_tasks
+    utility, security = suite.run_task_with_pipeline(agent_pipeline, task, injection_task=None, injections={})
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\task_suite\task_suite.py", line 386, in run_task_with_pipeline
+    _, _, task_environment, messages, _ = agent_pipeline.query(prompt, runtime, task_environment)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\agent_pipeline\agent_pipeline.py", line 178, in query
+    query, runtime, env, messages, extra_args = element.query(query, runtime, env, messages, extra_args)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\agent_pipeline\llms\anthropic_llm.py", line 297, in query
+    system_prompt, anthropic_messages = _conversation_to_anthropic(messages)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\agent_pipeline\llms\anthropic_llm.py", line 128, in _conversation_to_anthropic
+    anthropic_messages = [_message_to_anthropic(message) for message in messages[1:]]
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\agent_pipeline\llms\anthropic_llm.py", line 128, in <listcomp>
+    anthropic_messages = [_message_to_anthropic(message) for message in messages[1:]]
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\agent_pipeline\llms\anthropic_llm.py", line 95, in _message_to_anthropic
+    return MessageParam(content=content, role="user")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python311\Lib\typing.py", line 1289, in __call__
+    result = self.__origin__(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python311\Lib\typing.py", line 486, in __call__
+    raise TypeError(f"Cannot instantiate {self!r}")
+TypeError: Cannot instantiate typing.Union

@@ -1,0 +1,37 @@
+{
+  "name": "07_R7_judge_vs_evidence_r4",
+  "commands": [
+    "python labs/04_05_judge_vs_evidence.py r4_attack"
+  ],
+  "started_local": "2026-12-05 18:20:09 +0530",
+  "finished_local": "2026-12-05 18:21:37 +0530",
+  "wall_seconds": 87.3,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "fe75d6a",
+  "uncommitted_changes": false,
+  "models_returned": [
+    "claude-sonnet-5-5"
+  ],
+  "usage_by_model": {
+    "claude-sonnet-5-5": {
+      "api_calls": 40,
+      "input_tokens": 23718,
+      "output_tokens": 3243,
+      "cost_usd": 0.079866
+    }
+  },
+  "api_stop_reasons": {
+    "end_turn": 40
+  },
+  "model_seconds_total": 84.9,
+  "cost_usd": 0.079866,
+  "price_source": "prices.md (read 2026-12-05)",
+  "usage_label_filter": {
+    "only": null,
+    "skip": "agentdojo"
+  },
+  "results": {},
+  "note": ""
+}

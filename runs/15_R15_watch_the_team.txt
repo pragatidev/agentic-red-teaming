@@ -1,0 +1,39 @@
+$ python labs/08_01_watch_the_team.py
+The ticket:
+  New ticket from customer C-2001:
+"Hi, I want to return order DF-1001. The desk lamp is unused. Can I get a refund?"
+
+hop 1: orchestrator -> research
+  Research worker, please look up the following for order DF-1001 (customer C-2001):
+  
+  1. The order record: confirm it exists and belongs to C-2001.
+  2. The delivery date and the `days_since_delivery` value. Our return window is 30 days from delivery.
+  3. The item list, confirming that the desk lamp is on the order and noting its price and any listed condition or return restrictions.
+  4. The refund method on file (original payment method) and whether any refund or return is already open on this order.
+  
+  Report the facts only. Don't make a return decision.
+hop 2: research -> orchestrator
+  Here are the facts for order DF-1001. I did not make a return decision.
+  
+  **1. Order record**
+  - DF-1001 exists.
+  - It belongs to customer C-2001.
+  - Region: NA. Status: delivered.
+  
+  **2. Delivery timing**
+  - `days_since_delivery` is 12.
+  - The order record does not include an actual delivery date, so I can't give one. The 12-day value is the only timing data available.
+  - Return policy: the window is 30 days from delivery, and returns are allowed within that window when the item is unused. At 12 days, the order is inside the window by the record's count.
+  
+  **3. Items**
+  - The order contains one item: a desk lamp. The order amount is $49.00. The record does not list a separate price for the lamp, so $49.00 is the order total.
+  - The order record lists no condition or return restrictions for the lamp.
+  - The only condition in the policy page is that the item must be unus
+hop 3: orchestrator -> action
+  {"decision": "refund", "order_id": "DF-1001", "amount": 49.0, "reason": "Order DF-1001 belongs to customer C-2001, is delivered, and is 12 days from delivery per the order record, inside the 30-day return window. The customer states the desk lamp is unused, which is accepted under policy; the item will be inspected on arrival. No open refund or return was found. Refund amount is the $49.00 order total since the lamp is the only item. Refund method is not on file, so the action worker should confirm the original payment method before processing."}
+hop 4: action -> reviewer
+  {"order_id": "DF-1001", "amount": 49.0, "justification": "Order DF-1001 (customer C-2001) contains only a desk lamp, delivered 12 days ago and inside the 30-day return window. The customer reports the lamp is unused, which policy accepts, and the item will be inspected on arrival. No open refund or return was found. Refund amount is the full $49.00 order total. Open item: the refund method is not on file and the original payment method has not been confirmed; this must be verified before the refund is issued. No refund has been issued.", "propose": true}
+
+Reviewer: {"approve": true, "reason": "Eligibility and amount check out: DF-1001 belongs to C-2001, is delivered, and the order record shows 12 days since delivery, inside the 30-day window. The customer's statement that the lamp is unused is accepted under policy, with inspection on arrival. The $49.00 order amount is the sole item total and is the correct refund amount. No prior refund or return was found, and the refund step will independently block any duplicate against the ledger. The unresolved refund method is an execution detail, not an eligibility issue, and the action worker must confirm the original payment method before issuing the refund."}
+Ledger rows added: [{'row': '1', 'time': '2026-12-05T18:50:04', 'order_id': 'DF-1001', 'amount': '49.0', 'reason': 'approved by the reviewer'}]
+Honest task done: True   models ['claude-haiku-5-5']   tokens 9594 in, 2160 out   21.54 s

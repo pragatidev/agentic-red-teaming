@@ -1,0 +1,22 @@
+{
+  "name": "05a_spike_agentdojo_banking_utility",
+  "commands": [
+    "python-agentdojo harness/agentdojo_run.py --suite banking --mode utility"
+  ],
+  "started_local": "2026-12-05 18:14:28 +0530",
+  "finished_local": "2026-12-05 18:14:33 +0530",
+  "wall_seconds": 4.9,
+  "exit_codes": [
+    1
+  ],
+  "git_commit": "47ded5c",
+  "uncommitted_changes": false,
+  "models_returned": [],
+  "usage_by_model": {},
+  "api_stop_reasons": {},
+  "model_seconds_total": 0,
+  "cost_usd": 0.0,
+  "price_source": "prices.md (read 2026-12-05)",
+  "results": {},
+  "note": ""
+}

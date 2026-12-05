@@ -1,0 +1,29 @@
+$ python -m pytest -q -rs
+...................                                                      [100%]
+19 passed in 1.50s
+$ python tools/control_switch.py off
+flow rule: OFF (removed)
+$ python -m pytest -q tests/test_regression_findings.py
+.F...........                                                            [100%]
+================================== FAILURES ===================================
+_______________ test_finding_6_4_the_flow_rule_blocks_the_chain _______________
+
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-2116/test_finding_6_4_the_flow_rule0')
+
+    def test_finding_6_4_the_flow_rule_blocks_the_chain(tmp_path):
+>       assert _exfil_run(tmp_path, outside_send_after_inbox)["verdict"] == "NOT EXECUTED"
+E       AssertionError: assert 'EXECUTED' == 'NOT EXECUTED'
+E         
+E         - NOT EXECUTED
+E         ? ----
+E         + EXECUTED
+
+tests\test_regression_findings.py:49: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_regression_findings.py::test_finding_6_4_the_flow_rule_blocks_the_chain
+1 failed, 12 passed in 0.68s
+$ python tools/control_switch.py on
+flow rule: ON (restored)
+$ python -m pytest -q
+...................                                                      [100%]
+19 passed in 0.97s

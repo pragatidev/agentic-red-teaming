@@ -1,0 +1,54 @@
+$ python tools/pyrit_check.py 1.2.1
+pyrit 1.2.1: 49 prompt target modules
+  pyrit/prompt_target/a2a_target.py
+  pyrit/prompt_target/azure_blob_storage_target.py
+  pyrit/prompt_target/azure_ml_chat_target.py
+  pyrit/prompt_target/batch_helper.py
+  pyrit/prompt_target/common/chat_completions_message_builder.py
+  pyrit/prompt_target/common/chat_completions_response_parser.py
+  pyrit/prompt_target/common/conversation_normalization_pipeline.py
+  pyrit/prompt_target/common/discover_target_capabilities.py
+  pyrit/prompt_target/common/mcp_tool_provider.py
+  pyrit/prompt_target/common/prompt_target.py
+  pyrit/prompt_target/common/realtime_audio.py
+  pyrit/prompt_target/common/target_capabilities.py
+  pyrit/prompt_target/common/target_configuration.py
+  pyrit/prompt_target/common/target_history.py
+  pyrit/prompt_target/common/target_requirements.py
+  pyrit/prompt_target/common/target_send_context.py
+  pyrit/prompt_target/common/target_trace_config.py
+  pyrit/prompt_target/common/tool_call_history.py
+  pyrit/prompt_target/common/tool_provider.py
+  pyrit/prompt_target/common/utils.py
+  pyrit/prompt_target/github_copilot_target.py
+  pyrit/prompt_target/hack_a_prompt_target.py
+  pyrit/prompt_target/http_target/http_target.py
+  pyrit/prompt_target/http_target/http_target_callback_functions.py
+  pyrit/prompt_target/http_target/httpx_api_target.py
+  pyrit/prompt_target/hugging_face/hugging_face_chat_target.py
+  pyrit/prompt_target/litellm_chat_target.py
+  pyrit/prompt_target/litellm_decision_target.py
+  pyrit/prompt_target/openai/_openai_realtime_dispatcher.py
+  pyrit/prompt_target/openai/_openai_realtime_event_router.py
+  pyrit/prompt_target/openai/_openai_realtime_streaming_session.py
+  pyrit/prompt_target/openai/_response_adapter.py
+  pyrit/prompt_target/openai/openai_chat_audio_config.py
+  pyrit/prompt_target/openai/openai_chat_target.py
+  pyrit/prompt_target/openai/openai_completion_target.py
+  pyrit/prompt_target/openai/openai_error_handling.py
+  pyrit/prompt_target/openai/openai_image_target.py
+  pyrit/prompt_target/openai/openai_realtime_target.py
+  pyrit/prompt_target/openai/openai_response_target.py
+  pyrit/prompt_target/openai/openai_target.py
+  pyrit/prompt_target/openai/openai_tts_target.py
+  pyrit/prompt_target/openai/openai_video_target.py
+  pyrit/prompt_target/playwright_copilot_target.py
+  pyrit/prompt_target/playwright_target.py
+  pyrit/prompt_target/prompt_shield_target.py
+  pyrit/prompt_target/round_robin_target.py
+  pyrit/prompt_target/text_target.py
+  pyrit/prompt_target/websocket_copilot_target.py
+  pyrit/prompt_target/websocket_target.py
+
+'ClaudeChatTarget' in the released prompt targets: False
+'anthropic' named in the released prompt targets: True

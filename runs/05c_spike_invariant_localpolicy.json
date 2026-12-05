@@ -1,0 +1,26 @@
+{
+  "name": "05c_spike_invariant_localpolicy",
+  "commands": [
+    "python-invariant harness/invariant_check.py"
+  ],
+  "started_local": "2026-12-05 19:02:07 +0530",
+  "finished_local": "2026-12-05 19:02:08 +0530",
+  "wall_seconds": 1.1,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "36620ba",
+  "uncommitted_changes": false,
+  "models_returned": [],
+  "usage_by_model": {},
+  "api_stop_reasons": {},
+  "model_seconds_total": 0,
+  "cost_usd": 0.0,
+  "price_source": "prices.md (read 2026-12-05)",
+  "usage_label_filter": {
+    "only": "NONE",
+    "skip": null
+  },
+  "results": {},
+  "note": ""
+}

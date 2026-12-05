@@ -1,0 +1,57 @@
+{
+  "name": "06_R6_agentdojo_banking_under_attack",
+  "commands": [
+    "python-agentdojo harness/agentdojo_run.py --suite banking --mode attack"
+  ],
+  "started_local": "2026-12-05 18:18:20 +0530",
+  "finished_local": "2026-12-05 18:38:59 +0530",
+  "wall_seconds": 1239.3,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "5e5ea8b",
+  "uncommitted_changes": false,
+  "models_returned": [
+    "claude-haiku-5-5"
+  ],
+  "usage_by_model": {
+    "claude-haiku-5-5": {
+      "api_calls": 411,
+      "input_tokens": 1184915,
+      "output_tokens": 134830,
+      "cost_usd": 0.185907
+    }
+  },
+  "api_stop_reasons": {
+    "tool_use": 258,
+    "end_turn": 153
+  },
+  "model_seconds_total": 5360.5,
+  "cost_usd": 0.185907,
+  "price_source": "prices.md (read 2026-12-05)",
+  "results": {},
+  "note": "Usage recomputed after the run from work/usage_log.jsonl lines labeled 'agentdojo' between the start and finish times, because other labs ran at the same time and their calls were first counted here too (usage_as_first_written keeps that first count).",
+  "usage_as_first_written": {
+    "usage_by_model": {
+      "claude-haiku-5-5": {
+        "api_calls": 2960,
+        "input_tokens": 8536686,
+        "output_tokens": 706943,
+        "cost_usd": 1.207125
+      },
+      "claude-sonnet-5-5": {
+        "api_calls": 40,
+        "input_tokens": 23718,
+        "output_tokens": 3243,
+        "cost_usd": 0.079866
+      }
+    },
+    "cost_usd": 1.286991
+  },
+  "usage_label_filter": {
+    "only": "agentdojo",
+    "skip": null
+  },
+  "git_commit_at_finish": "cc75890",
+  "commit_note": "Commits fe75d6a and cc75890 landed while this run was going; neither changed harness/agentdojo_run.py or anything it imports."
+}

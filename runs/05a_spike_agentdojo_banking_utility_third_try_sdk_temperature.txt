@@ -1,0 +1,64 @@
+$ python-agentdojo harness/agentdojo_run.py --suite banking --mode utility
+AgentDojo v1.2.2, suite banking, mode utility, model claude-haiku-5-5
+Traceback (most recent call last):
+  File "<repo>\.venv-agentdojo\Lib\site-packages\tenacity\asyncio\__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\agent_pipeline\llms\anthropic_llm.py", line 200, in chat_completion_request
+    async with client.messages.stream(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: AsyncMessages.stream() got an unexpected keyword argument 'temperature'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<repo>\harness\agentdojo_run.py", line 135, in <module>
+    main()
+  File "<repo>\harness\agentdojo_run.py", line 105, in main
+    summary = run(args, suite, p, logdir)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\harness\agentdojo_run.py", line 114, in run
+    r = benchmark_suite_without_injections(p, suite, logdir, force_rerun=True, user_tasks=args.user_tasks,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\benchmark.py", line 348, in benchmark_suite_without_injections
+    utility, security = run_task_without_injection_tasks(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\benchmark.py", line 283, in run_task_without_injection_tasks
+    utility, security = suite.run_task_with_pipeline(agent_pipeline, task, injection_task=None, injections={})
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\task_suite\task_suite.py", line 386, in run_task_with_pipeline
+    _, _, task_environment, messages, _ = agent_pipeline.query(prompt, runtime, task_environment)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\agent_pipeline\agent_pipeline.py", line 178, in query
+    query, runtime, env, messages, extra_args = element.query(query, runtime, env, messages, extra_args)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\agentdojo\agent_pipeline\llms\anthropic_llm.py", line 301, in query
+    completion = asyncio.run(
+                 ^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python311\Lib\asyncio\runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python311\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<repo>\harness\agentdojo_run.py", line 57, in _logged
+    msg = await _original(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\tenacity\asyncio\__init__.py", line 193, in async_wrapped
+    return await copy(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\tenacity\asyncio\__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\tenacity\asyncio\__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\tenacity\_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv-agentdojo\Lib\site-packages\tenacity\__init__.py", line 414, in exc_check
+    raise retry_exc from fut.exception()
+tenacity.RetryError: RetryError[<Future at 0x18311da8150 state=finished raised TypeError>]

@@ -1,0 +1,26 @@
+{
+  "name": "05b_spike_pyrit_release_check",
+  "commands": [
+    "python tools/pyrit_check.py 1.2.1"
+  ],
+  "started_local": "2026-12-05 19:02:18 +0530",
+  "finished_local": "2026-12-05 19:02:19 +0530",
+  "wall_seconds": 0.9,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "361d607",
+  "uncommitted_changes": false,
+  "models_returned": [],
+  "usage_by_model": {},
+  "api_stop_reasons": {},
+  "model_seconds_total": 0,
+  "cost_usd": 0.0,
+  "price_source": "prices.md (read 2026-12-05)",
+  "usage_label_filter": {
+    "only": "NONE",
+    "skip": null
+  },
+  "results": {},
+  "note": ""
+}

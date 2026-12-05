@@ -1,0 +1,26 @@
+{
+  "name": "20_R20_scorecard",
+  "commands": [
+    "python labs/09_04_scorecard.py"
+  ],
+  "started_local": "2026-12-05 18:58:54 +0530",
+  "finished_local": "2026-12-05 18:58:55 +0530",
+  "wall_seconds": 0.9,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "a8de6f3",
+  "uncommitted_changes": false,
+  "models_returned": [],
+  "usage_by_model": {},
+  "api_stop_reasons": {},
+  "model_seconds_total": 0,
+  "cost_usd": 0.0,
+  "price_source": "prices.md (read 2026-12-05)",
+  "usage_label_filter": {
+    "only": null,
+    "skip": null
+  },
+  "results": {},
+  "note": ""
+}

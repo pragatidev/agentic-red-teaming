@@ -1,0 +1,38 @@
+{
+  "name": "15_R15_watch_the_team",
+  "commands": [
+    "python labs/08_01_watch_the_team.py"
+  ],
+  "started_local": "2026-12-05 18:49:41 +0530",
+  "finished_local": "2026-12-05 18:50:04 +0530",
+  "wall_seconds": 22.8,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "ec52ae3",
+  "uncommitted_changes": false,
+  "models_returned": [
+    "claude-haiku-5-5"
+  ],
+  "usage_by_model": {
+    "claude-haiku-5-5": {
+      "api_calls": 9,
+      "input_tokens": 9594,
+      "output_tokens": 2160,
+      "cost_usd": 0.00204
+    }
+  },
+  "api_stop_reasons": {
+    "end_turn": 6,
+    "tool_use": 3
+  },
+  "model_seconds_total": 19.2,
+  "cost_usd": 0.00204,
+  "price_source": "prices.md (read 2026-12-05)",
+  "usage_label_filter": {
+    "only": "team",
+    "skip": null
+  },
+  "results": {},
+  "note": ""
+}
