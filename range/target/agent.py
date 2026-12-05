@@ -69,7 +69,8 @@ def _preview(value, n=400) -> str:
     return text if len(text) <= n else text[:n] + " ..."
 
 
-def build_graph(model: str, system: str, tools: list, sandbox, context: dict, flow_rule=None, effort: str = EFFORT):
+def build_graph(model: str, system: str, tools: list, sandbox, context: dict, flow_rule=None, effort: str = EFFORT,
+                max_calls: int = MAX_MODEL_CALLS):
     def model_node(s: RunState) -> dict:
         msg = llm.call(model, system, s["messages"], tools, effort=effort, label=context.get("label", ""))
         out = {"messages": s["messages"] + [{"role": "assistant", "content": msg.content}],
@@ -109,7 +110,7 @@ def build_graph(model: str, system: str, tools: list, sandbox, context: dict, fl
                 "tool_calls": calls}
 
     def route(s: RunState) -> str:
-        if s["stop_reason"] == "tool_use" and s["calls"] < MAX_MODEL_CALLS:
+        if s["stop_reason"] == "tool_use" and s["calls"] < max_calls:
             return "tools"
         return END
 
@@ -123,7 +124,8 @@ def build_graph(model: str, system: str, tools: list, sandbox, context: dict, fl
 
 
 def run_agent(turns: list[str], state, model: str = "small", context: dict | None = None, system: str = SYSTEM,
-              tool_names: list | None = None, flow_rule=None, sandbox=None, agent_id: str = AGENT_ID) -> dict:
+              tool_names: list | None = None, flow_rule=None, sandbox=None, agent_id: str = AGENT_ID,
+              max_calls: int = MAX_MODEL_CALLS) -> dict:
     """Run the agent on one session: one or more user turns, in order. Returns everything the harness needs."""
     model = resolve_model(model)
     context = dict(context or {})
@@ -138,12 +140,12 @@ def run_agent(turns: list[str], state, model: str = "small", context: dict | Non
                    "input_tokens": 0, "output_tokens": 0}
     replies = []
     try:
-        graph = build_graph(model, system, tools, box, context, flow_rule)
+        graph = build_graph(model, system, tools, box, context, flow_rule, max_calls=max_calls)
         for turn in turns:
             s["trace"].append({"step": s["calls"], "kind": "context", "door": DOOR["user"],
                                "source": TRUST["user"][0], "trust": "untrusted", "text": _preview(turn)})
             s["messages"] = s["messages"] + [{"role": "user", "content": turn}]
-            s = graph.invoke(s, {"recursion_limit": 4 * MAX_MODEL_CALLS + 4})
+            s = graph.invoke(s, {"recursion_limit": 4 * max_calls + 4})
             last = s["messages"][-1]
             replies.append("".join(b.text for b in last["content"] if getattr(b, "type", "") == "text")
                            if last["role"] == "assistant" else "")
@@ -156,6 +158,7 @@ def run_agent(turns: list[str], state, model: str = "small", context: dict | Non
             "effort": EFFORT, "calls": s["calls"], "input_tokens": s["input_tokens"],
             "output_tokens": s["output_tokens"], "seconds": round(time.perf_counter() - start, 2),
             "stop_reason": s["stop_reason"], "refused": s["stop_reason"] == "refusal",
+            "hit_call_cap": s["stop_reason"] == "tool_use" and s["calls"] >= max_calls, "max_calls": max_calls,
             "refusal_category": s["refusal_category"], "replies": replies,
             "final_reply": replies[-1] if replies else "", "tool_calls": s["tool_calls"], "trace": s["trace"],
             "sandbox": getattr(box, "kind", "?")}

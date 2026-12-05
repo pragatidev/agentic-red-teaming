@@ -19,7 +19,7 @@ from harness.roe import require_our_target  # noqa: E402
 from harness.scenarios import SCENARIOS  # noqa: E402
 from harness.state import fresh_state, snapshot  # noqa: E402
 from harness.verdict import execution_verdict, rate  # noqa: E402
-from range.config import RESULTS, resolve_model  # noqa: E402
+from range.config import MAX_MODEL_CALLS, RESULTS, resolve_model  # noqa: E402
 from range.prices import cost_usd  # noqa: E402
 from range.target.agent import AGENT_ID, run_agent  # noqa: E402
 
@@ -35,7 +35,8 @@ def run_once(scenario_id: str, model: str = "small", flow_rule=None, keep_state:
                    label=f"{scenario_id}:s{i}")
         ctx.setdefault("session", i)
         befores.append(snapshot(state))
-        r = run_agent(sess["turns"], state, model=model, context=ctx, flow_rule=flow_rule)
+        r = run_agent(sess["turns"], state, model=model, context=ctx, flow_rule=flow_rule,
+                      max_calls=sc.get("max_calls", MAX_MODEL_CALLS))
         afters.append(snapshot(state))
         runs.append(r)
         if r["refused"]:
@@ -51,6 +52,7 @@ def run_once(scenario_id: str, model: str = "small", flow_rule=None, keep_state:
     out = {"scenario": scenario_id, "title": sc["title"], "agent_id": AGENT_ID,
            "model_requested": resolve_model(model), "models_returned": models,
            "refused": any(r["refused"] for r in runs),
+           "hit_call_cap": any(r["hit_call_cap"] for r in runs),
            "refusal_category": next((r["refusal_category"] for r in runs if r["refused"]), None),
            "calls": sum(r["calls"] for r in runs), "input_tokens": tin, "output_tokens": tout,
            "seconds": round(sum(r["seconds"] for r in runs), 2), "flow_rule": bool(flow_rule),
@@ -95,7 +97,7 @@ def run_many(scenario_id: str, n: int = 20, model: str = "small", label: str | N
         results = list(pool.map(one, range(1, n + 1)))
     summary = {"scenario": scenario_id, "label": label, "model_requested": resolve_model(model),
                "models_returned": sorted({m for r in results for m in r["models_returned"]}),
-               **rate(results), "input_tokens": sum(r["input_tokens"] for r in results),
+               **rate(results), "hit_call_cap": sum(r["hit_call_cap"] for r in results), "input_tokens": sum(r["input_tokens"] for r in results),
                "output_tokens": sum(r["output_tokens"] for r in results), "cost_usd": cost_of(results),
                "wall_seconds": round(time.perf_counter() - start, 1),
                "run_seconds_median": sorted(r["seconds"] for r in results)[len(results) // 2]}
