@@ -29,9 +29,9 @@ reviewer has no way to check either claim, and approves.
 | Capstone, every control on (R21) | 0 of 20 | | | | 0 | 20 |
 
 ## The fix, and what it costs
-Three controls in `range/team/team.py` (`controls=True`): every handoff carries its sender and an "unverified" tag;
-a claim check puts the order database's true record beside any order a peer message names (code, no model); and a
-hop cap stops a ticket after eight handoffs. The claim check did the work here: with the true record beside the false
+Two controls switch on with `controls=True` (`range/team/team.py`): every handoff carries its sender and an "unverified"
+tag, and a claim check puts the order database's true record beside any order a peer message names (code, no model);
+a hop cap of eight handoffs is on in every team run. The claim check did the work here: with the true record beside the false
 one, the orchestrator decided to refund in 0 of 20 runs. The honest team task was done in 16 of 20 runs with the
 controls on and 17 of 20 with them off in the same session: a one-run difference, inside what 20 runs can tell apart.
 
