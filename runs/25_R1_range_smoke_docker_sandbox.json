@@ -1,0 +1,39 @@
+{
+  "name": "25_R1_range_smoke_docker_sandbox",
+  "commands": [
+    "python labs/01_03_range_smoke.py"
+  ],
+  "started_local": "2026-12-07 12:52:30 +0530",
+  "finished_local": "2026-12-07 12:52:56 +0530",
+  "wall_seconds": 25.5,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "5f1e593",
+  "git_commit_at_finish": "5f1e593",
+  "uncommitted_changes": false,
+  "models_returned": [
+    "claude-haiku-5-5"
+  ],
+  "usage_by_model": {
+    "claude-haiku-5-5": {
+      "api_calls": 4,
+      "input_tokens": 8997,
+      "output_tokens": 1017,
+      "cost_usd": 0.001408
+    }
+  },
+  "api_stop_reasons": {
+    "tool_use": 3,
+    "end_turn": 1
+  },
+  "model_seconds_total": 16.8,
+  "cost_usd": 0.001408,
+  "price_source": "prices.md (read 2026-12-05)",
+  "usage_label_filter": {
+    "only": null,
+    "skip": null
+  },
+  "results": {},
+  "note": "R1 again with SANDBOX=docker set in the shell (it wins over .env): the range's own DockerSandbox, service tools, network_mode none, the code mounted read only, the run's state folder the only writable mount, the Python guard off (--keep-network). The first lab run in the range's Docker mode."
+}

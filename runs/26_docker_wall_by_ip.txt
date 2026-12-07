@@ -1,0 +1,3 @@
+$ docker compose -f docker/compose.yaml run --rm -T default python -I -c "import socket, errno; print('interfaces:', socket.if_nameindex()); c = socket.socket(); c.settimeout(3); print('connect to 1.1.1.1:443 by IP, no name lookup, no Python guard:', errno.errorcode.get(c.connect_ex(('1.1.1.1', 443))))"
+interfaces: [(1, 'lo')]
+connect to 1.1.1.1:443 by IP, no name lookup, no Python guard: ENETUNREACH

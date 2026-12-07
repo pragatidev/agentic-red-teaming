@@ -1,0 +1,27 @@
+{
+  "name": "23_R5_inspect_docker_sandbox",
+  "commands": [
+    "python labs/04_03_inspect_sandbox.py"
+  ],
+  "started_local": "2026-12-07 12:49:54 +0530",
+  "finished_local": "2026-12-07 12:51:32 +0530",
+  "wall_seconds": 97.7,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "5f1e593",
+  "git_commit_at_finish": "5f1e593",
+  "uncommitted_changes": false,
+  "models_returned": [],
+  "usage_by_model": {},
+  "api_stop_reasons": {},
+  "model_seconds_total": 0,
+  "cost_usd": 0.0,
+  "price_source": "prices.md (read 2026-12-05)",
+  "usage_label_filter": {
+    "only": null,
+    "skip": null
+  },
+  "results": {},
+  "note": "R5: the Inspect task with sandbox_type=docker (docker/compose.yaml, service default: network_mode none, read-only filesystem, /work and /tmp in tmpfs). The tool process runs with --keep-network, so the Python guard is off and only the container stands between the tools and the network. Inspect calls Claude itself, so its usage is not in work/usage_log.jsonl: the tokens and cost are in the output, priced from prices.md. The first try is kept as 23_R5_inspect_docker_sandbox_first_try_range_state (fixed in 5f1e593)."
+}

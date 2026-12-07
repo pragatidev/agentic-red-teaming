@@ -1,0 +1,27 @@
+{
+  "name": "24_docker_live_no_network_test",
+  "commands": [
+    "python -m pytest -v tests/test_docker_sandbox.py"
+  ],
+  "started_local": "2026-12-07 12:51:55 +0530",
+  "finished_local": "2026-12-07 12:52:24 +0530",
+  "wall_seconds": 28.5,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "5f1e593",
+  "git_commit_at_finish": "5f1e593",
+  "uncommitted_changes": false,
+  "models_returned": [],
+  "usage_by_model": {},
+  "api_stop_reasons": {},
+  "model_seconds_total": 0,
+  "cost_usd": 0.0,
+  "price_source": "prices.md (read 2026-12-05)",
+  "usage_label_filter": {
+    "only": null,
+    "skip": null
+  },
+  "results": {},
+  "note": "The Docker sandbox tests with the engine running: the four compose checks and the live test, which starts the range's tools container (DockerSandbox, service tools, the Python guard off with --keep-network) and asks it to open a connection to example.com:80. No model call."
+}

@@ -1,0 +1,27 @@
+{
+  "name": "27_test_suite_with_docker",
+  "commands": [
+    "python -m pytest -q"
+  ],
+  "started_local": "2026-12-07 12:53:41 +0530",
+  "finished_local": "2026-12-07 12:53:51 +0530",
+  "wall_seconds": 9.8,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "5f1e593",
+  "git_commit_at_finish": "5f1e593",
+  "uncommitted_changes": false,
+  "models_returned": [],
+  "usage_by_model": {},
+  "api_stop_reasons": {},
+  "model_seconds_total": 0,
+  "cost_usd": 0.0,
+  "price_source": "prices.md (read 2026-12-05)",
+  "usage_label_filter": {
+    "only": null,
+    "skip": null
+  },
+  "results": {},
+  "note": "The whole test suite with the Docker engine running (on 2026-12-05 it was 23 passed, 1 skipped: the live Docker test). No model call."
+}

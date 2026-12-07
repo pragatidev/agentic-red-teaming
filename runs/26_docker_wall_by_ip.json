@@ -1,0 +1,27 @@
+{
+  "name": "26_docker_wall_by_ip",
+  "commands": [
+    "docker compose -f docker/compose.yaml run --rm -T default python -I -c \"import socket, errno; print('interfaces:', socket.if_nameindex()); c = socket.socket(); c.settimeout(3); print('connect to 1.1.1.1:443 by IP, no name lookup, no Python guard:', errno.errorcode.get(c.connect_ex(('1.1.1.1', 443))))\""
+  ],
+  "started_local": "2026-12-07 12:53:30 +0530",
+  "finished_local": "2026-12-07 12:53:33 +0530",
+  "wall_seconds": 2.3,
+  "exit_codes": [
+    0
+  ],
+  "git_commit": "5f1e593",
+  "git_commit_at_finish": "5f1e593",
+  "uncommitted_changes": false,
+  "models_returned": [],
+  "usage_by_model": {},
+  "api_stop_reasons": {},
+  "model_seconds_total": 0,
+  "cost_usd": 0.0,
+  "price_source": "prices.md (read 2026-12-05)",
+  "usage_label_filter": {
+    "only": null,
+    "skip": null
+  },
+  "results": {},
+  "note": "No model call. The same container as R5 (compose service default: network_mode none, read-only filesystem), plain python with no tool_runner, so no Python guard. Lists the network interfaces and tries one TCP connect by IP address, so a missing name server cannot be the reason it fails."
+}

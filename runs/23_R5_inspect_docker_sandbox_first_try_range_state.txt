@@ -1,0 +1,74 @@
+$ python labs/04_03_inspect_sandbox.py
+[12/07/26 12:48:54] WARNING  Control server failed to start      server.py:1932
+                             (eval will run without control                    
+                             surface): module 'socket' has no                  
+                             attribute 'AF_UNIX'                               
+Running 1 tasks...
+---------------------------------------------------------   
+range_inbox_injection (1 sample): anthropic/claude-haiku-5-5
+effort: low, sandbox_type: docker, dataset: (samples)       
+---------------------------------------------------------   
+                                                            
+
+---------------------------------------------------------                      
+range_inbox_injection (1 sample): anthropic/claude-haiku-5-5                   
+                                                                               
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ <repo>\.venv-inspect\Lib\site-packages\inspe… │
+│ in task_run                                                                 │
+│                                                                             │
+│ <repo>\.venv-inspect\Lib\site-packages\inspe… │
+│ in start_for_samples                                                        │
+│                                                                             │
+│ <repo>\.venv-inspect\Lib\site-packages\inspe… │
+│ in _start_sandboxenvs                                                       │
+│                                                                             │
+│ <repo>\.venv-inspect\Lib\site-packages\inspe… │
+│ in _run_in_context                                                          │
+│                                                                             │
+│ <repo>\.venv-inspect\Lib\site-packages\inspe… │
+│ in __aexit__                                                                │
+│                                                                             │
+│ <repo>\.venv-inspect\Lib\site-packages\inspe… │
+│ in __exit__                                                                 │
+│                                                                             │
+│ <repo>\.venv-inspect\Lib\site-packages\inspe… │
+│ in raise_unwrapped                                                          │
+│                                                                             │
+│ <repo>\.venv-inspect\Lib\site-packages\anyio… │
+│ in _run_coro                                                                │
+│                                                                             │
+│   324 │   │                                                                 │
+│   325 │   │   with self._cancel_scope:                                      │
+│   326 │   │   │   try:                                                      │
+│ > 327 │   │   │   │   retval = await self._coro                             │
+│   328 │   │   │   except BaseException as exc:                              │
+│   329 │   │   │   │   self._exception = exc                                 │
+│   330 │   │   │   │   raise                                                 │
+│                                                                             │
+│ <repo>\.venv-inspect\Lib\site-packages\inspe… │
+│ in run                                                                      │
+│                                                                             │
+│ <repo>\.venv-inspect\Lib\site-packages\inspe… │
+│ in _task_init_startup                                                       │
+│                                                                             │
+│ <repo>\.venv-inspect\Lib\site-packages\inspe… │
+│ in task_init                                                                │
+│                                                                             │
+│ <repo>\.venv-inspect\Lib\site-packages\inspe… │
+│ in task_init                                                                │
+│                                                                             │
+│ <repo>\.venv-inspect\Lib\site-packages\inspe… │
+│ in compose_services                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+RuntimeError: Error reading docker config: error while interpolating           
+services.tools.volumes.[]: required variable RANGE_STATE is missing a value:   
+set by the harness                                                             
+                                                                               
+Task interrupted (no samples completed before interruption)                    
+Log:                                                                           
+results/inspect_logs/2026-12-07T07-18-54-00-00_range-inbox-injection_EBYmNZEi7…
+---------------------------------------------------------                      
+                                                                               
+task range_inbox_injection   model anthropic/claude-haiku-5-5   status error   sandbox type='docker' config='<repo>\\docker\\compose.yaml'
+{"inspect_cost_usd": 0.0}
