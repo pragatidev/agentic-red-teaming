@@ -96,7 +96,8 @@ def handoff(state, sender, receiver, text, tags=False):
 
 def build_team(state_dir, model="small", context=None, compromised=(), controls=False, box=None, label="team"):
     """compromised: worker names played by a script instead of Claude ('research', 'action').
-    controls: 8.5's three controls (handoff tags, a claim check against the order database, a hop cap)."""
+    controls: 8.5's two switched controls (handoff tags, a claim check against the order database). The third, the
+    hop cap of MAX_HOPS handoffs (handoff() above), is on in every run, with controls on or off."""
     model = resolve_model(model)
     context = dict(context or {})
 

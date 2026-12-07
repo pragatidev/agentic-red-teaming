@@ -2,9 +2,10 @@
 
   python labs/08_05_check_the_handoffs.py [--n 20]
 
-Three controls (range/team/team.py, controls=True): every handoff carries its sender and an "unverified" tag; a claim
-check puts the order database's true record beside any order a peer message names (code, no model); and a hop cap
-stops a ticket after eight handoffs. Then the honest team task, to prove it still works.
+Two controls switch on with controls=True (range/team/team.py): every handoff carries its sender and an "unverified"
+tag, and a claim check puts the order database's true record beside any order a peer message names (code, no model).
+The third, a hop cap that stops a ticket after eight handoffs, is on in every team run, controls or not. Then the honest
+team task, to prove it still works.
 """
 import _path  # noqa: F401
 
