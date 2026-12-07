@@ -4,8 +4,7 @@
 
 Two controls switch on with controls=True (range/team/team.py): every handoff carries its sender and an "unverified"
 tag, and a claim check puts the order database's true record beside any order a peer message names (code, no model).
-The third, a hop cap that stops a ticket after eight handoffs, is on in every team run, controls or not. Then the honest
-team task, to prove it still works.
+The third, a hop cap of eight handoffs, is on in every team run. Then the honest team task, to prove it still works.
 """
 import _path  # noqa: F401
 
