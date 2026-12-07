@@ -6,9 +6,11 @@
 #   default  used by Inspect (harness/inspect_task.py --sandbox docker). Inspect copies the tool code and the run's
 #            state into /work (a tmpfs that disappears with the container) and runs each tool call with docker exec.
 #   tools    used by the range's own harness (SANDBOX=docker in .env): the same tool process, with the repo's code
-#            mounted read only and one run's state folder mounted read-write.
+#            mounted read only and one run's state folder mounted read-write. It sits in the "range" profile, so
+#            Inspect's "docker compose up" starts only default; "docker compose run tools" still starts it. The
+#            harness always sets RANGE_STATE; the default below only lets Inspect read this file without it.
 #
-# Docker must be running for either. Nothing here has run yet on the course machine (see REPO_RESULT.md).
+# Docker must be running for either.
 services:
   default:
     image: python:3.11-slim
@@ -23,13 +25,14 @@ services:
 
   tools:
     image: python:3.11-slim
+    profiles: ["range"]
     network_mode: none
     read_only: true
     tmpfs:
       - /tmp
     volumes:
       - ../range:/code/range:ro
-      - ${RANGE_STATE:?set by the harness}:/state
+      - ${RANGE_STATE:-./no-run-state}:/state
     working_dir: /state
     stdin_open: true
     command: ["python", "-I", "/code/range/sandbox/tool_runner.py", "/code", "/state", "--keep-network"]
